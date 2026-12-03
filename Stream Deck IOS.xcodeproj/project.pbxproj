@@ -18,6 +18,8 @@
 		948DF1D4307D84C1006AD204 /* LiquidGlassButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1D3307D84C1006AD204 /* LiquidGlassButtonView.swift */; };
 		948DF1D6307D889E006AD204 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1D5307D889E006AD204 /* NetworkManager.swift */; };
 		9494C4E53097C2830095AE1D /* ControlCenterFocusButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9494C4E43097C2830095AE1D /* ControlCenterFocusButtonView.swift */; };
+		94DC1EBA30C1B38E0094A4F6 /* CommandPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */; };
+		94DC1EBB30C1B38E0094A4F6 /* MessageSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */; };
 		94FC07CE3086DD5200016AD0 /* LiquidGlassSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FC07CD3086DD5200016AD0 /* LiquidGlassSliderView.swift */; };
 		94FC07D030897C9B00016AD0 /* AppLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FC07CF30897C9B00016AD0 /* AppLockView.swift */; };
 /* End PBXBuildFile section */
@@ -55,6 +57,8 @@
 		948DF1D3307D84C1006AD204 /* LiquidGlassButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassButtonView.swift; sourceTree = "<group>"; };
 		948DF1D5307D889E006AD204 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		9494C4E43097C2830095AE1D /* ControlCenterFocusButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlCenterFocusButtonView.swift; sourceTree = "<group>"; };
+		94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommandPayload.swift; sourceTree = "<group>"; };
+		94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageSigner.swift; sourceTree = "<group>"; };
 		94FC07CD3086DD5200016AD0 /* LiquidGlassSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassSliderView.swift; sourceTree = "<group>"; };
 		94FC07CF30897C9B00016AD0 /* AppLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -166,6 +170,8 @@
 		948DF1D0307D83E5006AD204 /* Network */ = {
 			isa = PBXGroup;
 			children = (
+				94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */,
+				94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */,
 				948DF1D5307D889E006AD204 /* NetworkManager.swift */,
 			);
 			path = Network;
@@ -304,6 +310,8 @@
 				948DF1A6307D8229006AD204 /* ContentView.swift in Sources */,
 				94FC07D030897C9B00016AD0 /* AppLockView.swift in Sources */,
 				948DF1D2307D841A006AD204 /* DeckButton.swift in Sources */,
+				94DC1EBB30C1B38E0094A4F6 /* MessageSigner.swift in Sources */,
+				94DC1EBA30C1B38E0094A4F6 /* CommandPayload.swift in Sources */,
 				94FC07CE3086DD5200016AD0 /* LiquidGlassSliderView.swift in Sources */,
 				948DF1D6307D889E006AD204 /* NetworkManager.swift in Sources */,
 				948DF1A4307D8229006AD204 /* Stream_Deck_IOSApp.swift in Sources */,

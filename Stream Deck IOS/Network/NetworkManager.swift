@@ -12,6 +12,9 @@ class NetworkManager: ObservableObject {
     private let serverURL = "ws://192.168.1.100:8080/ws" // Inserir o IP do Mac Mini aqui
     private let authToken = "<REDACTED>" // A sua senha, que agora não viaja pela rede
     
+    // Assinatura HMAC SHA-256 + montagem do JSON (ver MessageSigner.swift e CommandPayload.swift)
+    private lazy var payloadBuilder = CommandPayloadBuilder(signer: HMACSHA256Signer(secret: authToken))
+    
     func connect() {
         guard let url = URL(string: serverURL) else { return }
         let request = URLRequest(url: url)
@@ -30,32 +33,9 @@ class NetworkManager: ObservableObject {
         // 1. Gera o carimbo de tempo atual (segundos desde 1970)
         let timestamp = Int(Date().timeIntervalSince1970)
         
-        // 2. Monta a "receita" da mensagem que será assinada
-        let messageToSign: String
-        if let value = value {
-            messageToSign = "\(action)|\(value)|\(timestamp)"
-        } else {
-            messageToSign = "\(action)|\(timestamp)"
-        }
-        
-        // 3. Cria a assinatura HMAC SHA-256 usando a sua senha
-        let key = SymmetricKey(data: Data(authToken.utf8))
-        let signatureData = HMAC<SHA256>.authenticationCode(for: Data(messageToSign.utf8), using: key)
-        let signatureString = Data(signatureData).map { String(format: "%02x", $0) }.joined()
-        
-        // 4. Monta o pacote JSON final (sem a senha, apenas com a assinatura e o timestamp)
-        var payload: [String: Any] = [
-            "action": action,
-            "timestamp": timestamp,
-            "signature": signatureString
-        ]
-        
-        if let value = value {
-            payload["value"] = value
-        }
-        
-        guard let data = try? JSONSerialization.data(withJSONObject: payload),
-              let jsonString = String(data: data, encoding: .utf8) else { return }
+        // 2–4. Monta a mensagem, assina com HMAC SHA-256 e gera o JSON final
+        //      (sem a senha, apenas com a assinatura e o timestamp)
+        guard let jsonString = payloadBuilder.makeJSONString(action: action, value: value, timestamp: timestamp) else { return }
         
         let message = URLSessionWebSocketTask.Message.string(jsonString)
         
