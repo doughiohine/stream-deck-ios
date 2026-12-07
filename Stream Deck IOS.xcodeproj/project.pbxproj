@@ -18,6 +18,8 @@
 		948DF1D4307D84C1006AD204 /* LiquidGlassButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1D3307D84C1006AD204 /* LiquidGlassButtonView.swift */; };
 		948DF1D6307D889E006AD204 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1D5307D889E006AD204 /* NetworkManager.swift */; };
 		9494C4E53097C2830095AE1D /* ControlCenterFocusButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9494C4E43097C2830095AE1D /* ControlCenterFocusButtonView.swift */; };
+		94C5BC0A30C7077F0060C765 /* DateProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C5BC0930C7077F0060C765 /* DateProviding.swift */; };
+		94C5BC0C30C7079A0060C765 /* CredentialsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C5BC0B30C7079A0060C765 /* CredentialsProvider.swift */; };
 		94DC1EBA30C1B38E0094A4F6 /* CommandPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */; };
 		94DC1EBB30C1B38E0094A4F6 /* MessageSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */; };
 		94FC07CE3086DD5200016AD0 /* LiquidGlassSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FC07CD3086DD5200016AD0 /* LiquidGlassSliderView.swift */; };
@@ -57,6 +59,8 @@
 		948DF1D3307D84C1006AD204 /* LiquidGlassButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassButtonView.swift; sourceTree = "<group>"; };
 		948DF1D5307D889E006AD204 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		9494C4E43097C2830095AE1D /* ControlCenterFocusButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlCenterFocusButtonView.swift; sourceTree = "<group>"; };
+		94C5BC0930C7077F0060C765 /* DateProviding.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateProviding.swift; sourceTree = "<group>"; };
+		94C5BC0B30C7079A0060C765 /* CredentialsProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CredentialsProvider.swift; sourceTree = "<group>"; };
 		94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommandPayload.swift; sourceTree = "<group>"; };
 		94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageSigner.swift; sourceTree = "<group>"; };
 		94FC07CD3086DD5200016AD0 /* LiquidGlassSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassSliderView.swift; sourceTree = "<group>"; };
@@ -111,6 +115,7 @@
 		948DF1A2307D8229006AD204 /* Stream Deck IOS */ = {
 			isa = PBXGroup;
 			children = (
+				94C5BC0830C7077F0060C765 /* Support */,
 				948DF1CF307D83DC006AD204 /* Models */,
 				948DF1D0307D83E5006AD204 /* Network */,
 				948DF1CE307D83D2006AD204 /* Views */,
@@ -170,11 +175,20 @@
 		948DF1D0307D83E5006AD204 /* Network */ = {
 			isa = PBXGroup;
 			children = (
+				94C5BC0B30C7079A0060C765 /* CredentialsProvider.swift */,
 				94DC1EB830C1B38E0094A4F6 /* CommandPayload.swift */,
 				94DC1EB930C1B38E0094A4F6 /* MessageSigner.swift */,
 				948DF1D5307D889E006AD204 /* NetworkManager.swift */,
 			);
 			path = Network;
+			sourceTree = "<group>";
+		};
+		94C5BC0830C7077F0060C765 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				94C5BC0930C7077F0060C765 /* DateProviding.swift */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -308,8 +322,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				948DF1A6307D8229006AD204 /* ContentView.swift in Sources */,
+				94C5BC0C30C7079A0060C765 /* CredentialsProvider.swift in Sources */,
 				94FC07D030897C9B00016AD0 /* AppLockView.swift in Sources */,
 				948DF1D2307D841A006AD204 /* DeckButton.swift in Sources */,
+				94C5BC0A30C7077F0060C765 /* DateProviding.swift in Sources */,
 				94DC1EBB30C1B38E0094A4F6 /* MessageSigner.swift in Sources */,
 				94DC1EBA30C1B38E0094A4F6 /* CommandPayload.swift in Sources */,
 				94FC07CE3086DD5200016AD0 /* LiquidGlassSliderView.swift in Sources */,
@@ -481,6 +497,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -512,6 +529,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -537,12 +555,15 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8CXUC88K6Q;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				MACOSX_DEPLOYMENT_TARGET = 12.7;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Doug-IO.Stream-Deck-IOSTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Stream Deck IOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Stream Deck IOS";
 			};
 			name = Debug;
@@ -556,12 +577,15 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8CXUC88K6Q;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				MACOSX_DEPLOYMENT_TARGET = 12.7;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Doug-IO.Stream-Deck-IOSTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Stream Deck IOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Stream Deck IOS";
 			};
 			name = Release;
