@@ -5,71 +5,76 @@
 //  Created by Douglas Hiohine on 21/10/26.
 //
 
-import Foundation
 import SwiftUI
-import LocalAuthentication
 
 struct AppLockView: View {
-    @State private var isUnlocked = false
-    
+    @ObservedObject var viewModel: AppLockViewModel
+    @ObservedObject var deckViewModel: DeckViewModel
+
+    @MainActor
+    init(viewModel: AppLockViewModel? = nil, deckViewModel: DeckViewModel? = nil) {
+        self.viewModel = viewModel ?? AppLockViewModel()
+        self.deckViewModel = deckViewModel ?? DeckViewModel()
+    }
+
     var body: some View {
         ZStack {
             // Fundo preto base
             Color.black.edgesIgnoringSafeArea(.all)
-            
-            if isUnlocked {
-                // Se passou no Face ID, carrega o seu app real!
-                StreamDeckView()
-                    .onAppear {
-                        // Conecta ao servidor apenas depois de desbloquear
-                        NetworkManager.shared.connect()
-                    }
+
+            if viewModel.isUnlocked {
+                // Se passou na autenticação, carrega o app
+                StreamDeckView(viewModel: deckViewModel)
             } else {
-                // Ecrã de bloqueio enquanto o Face ID valida
+                // Ecrã de bloqueio enquanto a autenticação valida
                 VStack(spacing: 24) {
-                    Image(systemName: "faceid")
+                    Image(systemName: iconName)
                         .font(.system(size: 80))
                         .foregroundColor(.blue)
-                    
+
                     Text("Stream Deck Bloqueado")
                         .font(.title2).bold()
                         .foregroundColor(.white)
-                    
-                    Button("Tentar Novamente") {
-                        authenticate()
+
+                    if case .failed(let message) = viewModel.state {
+                        Text(message)
+                            .font(.subheadline)
+                            .foregroundColor(.white.opacity(0.75))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 32)
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 12)
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(12)
-                    .foregroundColor(.white)
-                }
-            }
-        }
-        .onAppear(perform: authenticate)
-    }
-    
-    func authenticate() {
-        let context = LAContext()
-        var error: NSError?
-        
-        // Verifica se o dispositivo tem Face ID / Touch ID configurado
-        if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-            let reason = "Desbloqueie para aceder aos controlos do Mac."
-            
-            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
-                DispatchQueue.main.async {
-                    if success {
-                        self.isUnlocked = true
+
+                    if viewModel.state == .authenticating {
+                        ProgressView()
+                            .progressViewStyle(CircularProgressViewStyle(tint: .white))
                     } else {
-                        // Opcional: Lidar com erro de autenticação (ex: mostrar mensagem)
-                        print("Falha na autenticação.")
+                        Button("Tentar Novamente") {
+                            Task {
+                                await viewModel.authenticate()
+                            }
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 12)
+                        .background(Color.white.opacity(0.1))
+                        .cornerRadius(12)
+                        .foregroundColor(.white)
                     }
                 }
             }
-        } else {
-            // Dispositivo não tem biometria (pode usar .deviceOwnerAuthentication para pedir o código PIN)
-            self.isUnlocked = true
         }
+        .onAppear {
+            if viewModel.state == .locked {
+                Task {
+                    await viewModel.authenticate()
+                }
+            }
+        }
+    }
+
+    private var iconName: String {
+        if case .failed = viewModel.state {
+            return "lock.fill"
+        }
+        return "faceid"
     }
 }
