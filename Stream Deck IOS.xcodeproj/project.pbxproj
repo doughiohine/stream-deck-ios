@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		944B0E7530C71105009CFC3B /* WebSocketTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7430C71105009CFC3B /* WebSocketTransport.swift */; };
 		944B0E7730C72603009CFC3B /* ReconnectPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7630C72603009CFC3B /* ReconnectPolicy.swift */; };
+		944B0E7930C7284A009CFC3B /* HapticFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7830C7284A009CFC3B /* HapticFeedback.swift */; };
+		944B0E7F30C72949009CFC3B /* SliderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7D30C72949009CFC3B /* SliderViewModel.swift */; };
+		944B0E8030C72949009CFC3B /* DeckViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7E30C72949009CFC3B /* DeckViewModel.swift */; };
 		948DF1A4307D8229006AD204 /* Stream_Deck_IOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1A3307D8229006AD204 /* Stream_Deck_IOSApp.swift */; };
 		948DF1A6307D8229006AD204 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1A5307D8229006AD204 /* ContentView.swift */; };
 		948DF1A8307D822D006AD204 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 948DF1A7307D822D006AD204 /* Assets.xcassets */; };
@@ -48,6 +51,9 @@
 /* Begin PBXFileReference section */
 		944B0E7430C71105009CFC3B /* WebSocketTransport.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WebSocketTransport.swift; sourceTree = "<group>"; };
 		944B0E7630C72603009CFC3B /* ReconnectPolicy.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReconnectPolicy.swift; sourceTree = "<group>"; };
+		944B0E7830C7284A009CFC3B /* HapticFeedback.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HapticFeedback.swift; sourceTree = "<group>"; };
+		944B0E7D30C72949009CFC3B /* SliderViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SliderViewModel.swift; sourceTree = "<group>"; };
+		944B0E7E30C72949009CFC3B /* DeckViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeckViewModel.swift; sourceTree = "<group>"; };
 		948DF1A0307D8229006AD204 /* Stream Deck IOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stream Deck IOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		948DF1A3307D8229006AD204 /* Stream_Deck_IOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stream_Deck_IOSApp.swift; sourceTree = "<group>"; };
 		948DF1A5307D8229006AD204 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -96,6 +102,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		944B0E7C30C72949009CFC3B /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				944B0E7D30C72949009CFC3B /* SliderViewModel.swift */,
+				944B0E7E30C72949009CFC3B /* DeckViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
 		948DF197307D8228006AD204 = {
 			isa = PBXGroup;
 			children = (
@@ -119,6 +134,7 @@
 		948DF1A2307D8229006AD204 /* Stream Deck IOS */ = {
 			isa = PBXGroup;
 			children = (
+				944B0E7C30C72949009CFC3B /* ViewModels */,
 				94C5BC0830C7077F0060C765 /* Support */,
 				948DF1CF307D83DC006AD204 /* Models */,
 				948DF1D0307D83E5006AD204 /* Network */,
@@ -192,6 +208,7 @@
 		94C5BC0830C7077F0060C765 /* Support */ = {
 			isa = PBXGroup;
 			children = (
+				944B0E7830C7284A009CFC3B /* HapticFeedback.swift */,
 				94C5BC0930C7077F0060C765 /* DateProviding.swift */,
 			);
 			path = Support;
@@ -329,8 +346,10 @@
 			files = (
 				948DF1A6307D8229006AD204 /* ContentView.swift in Sources */,
 				94C5BC0C30C7079A0060C765 /* CredentialsProvider.swift in Sources */,
+				944B0E7930C7284A009CFC3B /* HapticFeedback.swift in Sources */,
 				94FC07D030897C9B00016AD0 /* AppLockView.swift in Sources */,
 				948DF1D2307D841A006AD204 /* DeckButton.swift in Sources */,
+				944B0E8030C72949009CFC3B /* DeckViewModel.swift in Sources */,
 				94C5BC0A30C7077F0060C765 /* DateProviding.swift in Sources */,
 				944B0E7730C72603009CFC3B /* ReconnectPolicy.swift in Sources */,
 				94DC1EBB30C1B38E0094A4F6 /* MessageSigner.swift in Sources */,
@@ -341,6 +360,7 @@
 				9494C4E53097C2830095AE1D /* ControlCenterFocusButtonView.swift in Sources */,
 				948DF1D4307D84C1006AD204 /* LiquidGlassButtonView.swift in Sources */,
 				944B0E7530C71105009CFC3B /* WebSocketTransport.swift in Sources */,
+				944B0E7F30C72949009CFC3B /* SliderViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

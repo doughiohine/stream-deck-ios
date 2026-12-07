@@ -4,29 +4,15 @@
 //
 //  Created by Douglas Hiohine on 12/10/26.
 //
-//
-//  LiquidGlassButtonView.swift
-//  Stream Deck IOS
-//
-//  Created by Douglas Hiohine on 12/10/26.
-//
 
 import SwiftUI
-import UIKit
 
 struct LiquidGlassButtonView: View {
     let button: DeckButton
-    
-    // 1. Observa o gerenciador de rede para reagir quando o Mac enviar uma atualização
-    @ObservedObject var networkManager = NetworkManager.shared
-    
-    // 2. Verifica se o botão tem um stateKey e se ele está ativado (true) no servidor
-    private var isOn: Bool {
-        guard let stateKey = button.stateKey else { return false }
-        return networkManager.deviceStates[stateKey] ?? false
-    }
-    
-    // 3. Ajusta a cor dinamicamente: mais viva se estiver ON, mais opaca se estiver OFF
+    let isOn: Bool
+    let onTap: () -> Void
+
+    // Ajusta a cor dinamicamente: mais viva se estiver ON, mais opaca se estiver OFF
     private var displayColor: Color {
         // Se o botão não tem stateKey (ex: Limpar Desk), ele fica sempre com a cor normal
         if button.stateKey == nil { return button.color }
@@ -34,19 +20,13 @@ struct LiquidGlassButtonView: View {
     }
 
     var body: some View {
-        Button(action: {
-            // Ação Real: Envia o comando pelo túnel WebSocket
-            networkManager.sendCommand(action: button.actionCommand)
-            
-            // Haptic Feedback suave no iOS 17
-            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-        }) {
+        Button(action: onTap) {
             VStack(spacing: 8) {
                 Image(systemName: button.iconName)
                     .font(.system(size: 38, weight: .medium))
                     .foregroundColor(isOn || button.stateKey == nil ? .white : .white.opacity(0.6))
                     .shadow(color: .black.opacity(0.3), radius: 2, x: 0, y: 2)
-                
+
                 Text(button.title)
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .foregroundColor(isOn || button.stateKey == nil ? .white : .white.opacity(0.6))

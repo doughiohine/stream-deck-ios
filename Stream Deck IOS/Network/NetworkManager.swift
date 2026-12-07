@@ -10,13 +10,25 @@ enum ConnectionState: Equatable {
     case reconnecting(attempt: Int)
 }
 
+/// Abstração para envio de comandos e leitura de estado dos dispositivos.
 @MainActor
-class NetworkManager: ObservableObject {
+protocol CommandSending: AnyObject {
+    var deviceStates: [String: Bool] { get }
+    var deviceStatesPublisher: AnyPublisher<[String: Bool], Never> { get }
+    func sendCommand(action: String, value: Double?)
+}
+
+@MainActor
+class NetworkManager: ObservableObject, CommandSending {
     static let shared = NetworkManager()
 
     @Published var isConnected = false
     @Published private(set) var connectionState: ConnectionState = .disconnected
     @Published var deviceStates: [String: Bool] = [:]
+
+    var deviceStatesPublisher: AnyPublisher<[String: Bool], Never> {
+        $deviceStates.eraseToAnyPublisher()
+    }
 
     // Dependências injetáveis
     private let credentials: CredentialsProviding

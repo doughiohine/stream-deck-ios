@@ -9,38 +9,30 @@ import SwiftUI
 
 struct ControlCenterFocusButtonView: View {
     let button: DeckButton
-    
-    @ObservedObject var networkManager = NetworkManager.shared
-    
-    private var isOn: Bool {
-        guard let stateKey = button.stateKey else { return false }
-        return networkManager.deviceStates[stateKey] ?? false
-    }
-    
+    let isOn: Bool
+    let onTap: () -> Void
+
     var body: some View {
-        Button(action: {
-            networkManager.sendCommand(action: button.actionCommand)
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        }) {
+        Button(action: onTap) {
             HStack(spacing: 16) {
                 // O círculo com o ícone (Muda de cor se estiver ativo)
                 ZStack {
                     Circle()
                         .fill(isOn ? button.color : Color.white.opacity(0.15))
                         .frame(width: 44, height: 44)
-                    
+
                     Image(systemName: button.iconName)
                         .font(.system(size: 20, weight: .medium))
                         .foregroundColor(.white)
                 }
-                
+
                 // O texto do botão
                 Text(button.title)
                     .font(.system(size: 17, weight: .medium, design: .rounded))
                     .foregroundColor(.white)
-                
+
                 Spacer() // Empurra tudo para a esquerda
-                
+
                 // Ícone de setas opcional (como no iOS)
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.system(size: 12, weight: .semibold))

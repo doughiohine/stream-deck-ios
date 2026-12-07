@@ -7,53 +7,59 @@
 import SwiftUI
 
 struct StreamDeckView: View {
-    
+    @StateObject private var viewModel: DeckViewModel
+
     // Agora usamos 2 colunas para os botões menores, estilo Central de Controle
     let columns = [
         GridItem(.flexible(), spacing: 16),
         GridItem(.flexible(), spacing: 16)
     ]
-    
-    let focusButton = DeckButton(title: "Foco", iconName: "moon.fill", color: .indigo, actionCommand: "modo_foco", stateKey: "modo_foco")
-    
-    let smallButtons: [DeckButton] = [
-        DeckButton(title: "Mutar", iconName: "mic.slash.fill", color: .red, actionCommand: "mutar_mic", stateKey: "mutar_mic"),
-        DeckButton(title: "Spotify", iconName: "play.circle.fill", color: .green, actionCommand: "play_spotify"),
-        DeckButton(title: "Limpar", iconName: "desktopcomputer", color: .gray, actionCommand: "limpar_mesa")
-    ]
-    
+
+    @MainActor
+    init(viewModel: DeckViewModel? = nil) {
+        _viewModel = StateObject(wrappedValue: viewModel ?? DeckViewModel())
+    }
+
     var body: some View {
         ZStack {
             // Fundo da aplicação
             Color.black.edgesIgnoringSafeArea(.all) // Preto puro realça o vidro translúcido
-            
+
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
-                    
+
                     // 1. O Botão Largo de Foco (Ocupa a largura toda)
-                    ControlCenterFocusButtonView(button: focusButton)
-                        .padding(.horizontal)
-                    
+                    ControlCenterFocusButtonView(
+                        button: viewModel.focusButton,
+                        isOn: viewModel.isOn(for: viewModel.focusButton),
+                        onTap: { viewModel.tap(viewModel.focusButton, hapticStyle: .medium) }
+                    )
+                    .padding(.horizontal)
+
                     // 2. Os Botões Quadrados (2 por linha)
                     LazyVGrid(columns: columns, spacing: 16) {
-                        ForEach(smallButtons) { button in
-                            LiquidGlassButtonView(button: button)
+                        ForEach(viewModel.smallButtons) { button in
+                            LiquidGlassButtonView(
+                                button: button,
+                                isOn: viewModel.isOn(for: button),
+                                onTap: { viewModel.tap(button, hapticStyle: .soft) }
+                            )
                         }
                     }
                     .padding(.horizontal)
-                    
+
                     // 3. Os Sliders Verticais
                     HStack(spacing: 32) {
                         LiquidGlassSliderView(
                             iconName: "sun.max.fill",
                             color: .yellow,
-                            actionCommand: "set_brightness"
+                            viewModel: viewModel.brightnessSlider
                         )
-                        
+
                         LiquidGlassSliderView(
                             iconName: "speaker.wave.3.fill",
                             color: .blue,
-                            actionCommand: "set_volume"
+                            viewModel: viewModel.volumeSlider
                         )
                     }
                     .padding(.top, 16)
