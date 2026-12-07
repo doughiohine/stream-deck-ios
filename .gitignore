@@ -1,4 +1,31 @@
+# macOS
 .DS_Store
-DerivedData/
-*.xcuserstate
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode
 xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserstate
+timeline.xctimeline
+*.playground/timeline.xctimeline
+
+# Backups locais
+*.bak
+
+# Gerenciadores de dependências
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+Pods/
+Carthage/Build/
