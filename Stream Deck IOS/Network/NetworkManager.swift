@@ -34,7 +34,8 @@ class NetworkManager: ObservableObject, CommandSending {
     private let credentials: CredentialsProviding
     private let dateProvider: DateProviding
     private let transport: WebSocketTransport
-    private let payloadBuilder: CommandPayloadBuilder
+    private let customSigner: MessageSigning?
+    private var payloadBuilder: CommandPayloadBuilder
     private let reconnectPolicy: ReconnectPolicy
     private let scheduler: Scheduling
     private let logger = Logger(
@@ -61,6 +62,7 @@ class NetworkManager: ObservableObject, CommandSending {
          scheduler: Scheduling = DispatchQueueScheduler()) {
         self.credentials = credentials
         self.dateProvider = dateProvider
+        self.customSigner = signer
         let resolvedSigner: MessageSigning = signer ?? HMACSHA256Signer(secret: credentials.authToken)
         self.payloadBuilder = CommandPayloadBuilder(signer: resolvedSigner)
         self.transport = transport ?? URLSessionWebSocketTransport()

@@ -15,6 +15,8 @@ struct StreamDeckView: View {
         GridItem(.flexible(), spacing: 16)
     ]
 
+    @State private var showingCredentialsSettings = false
+
     @MainActor
     init(viewModel: DeckViewModel? = nil) {
         _viewModel = StateObject(wrappedValue: viewModel ?? DeckViewModel())
@@ -28,7 +30,22 @@ struct StreamDeckView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
 
-                    // 1. O Botão Largo de Foco (Ocupa a largura toda)
+                    HStack {
+                    Spacer()
+                    Button {
+                        showingCredentialsSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.white.opacity(0.8))
+                            .padding(10)
+                            .background(Color.white.opacity(0.12))
+                            .clipShape(Circle())
+                    }
+                }
+                .padding(.horizontal)
+
+                // 1. O Botão Largo de Foco (Ocupa a largura toda)
                     ControlCenterFocusButtonView(
                         button: viewModel.focusButton,
                         isOn: viewModel.isOn(for: viewModel.focusButton),
@@ -68,5 +85,8 @@ struct StreamDeckView: View {
                 .padding(.top, 40)
             }
         }
+        .sheet(isPresented: $showingCredentialsSettings) {
+            CredentialsSettingsView()
+        }
     }
-}
+    }
