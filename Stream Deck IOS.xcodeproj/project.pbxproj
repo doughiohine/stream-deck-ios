@@ -14,6 +14,14 @@
 		944B0E8030C72949009CFC3B /* DeckViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E7E30C72949009CFC3B /* DeckViewModel.swift */; };
 		944B0E8330C729F9009CFC3B /* BiometricAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8230C729F8009CFC3B /* BiometricAuthenticator.swift */; };
 		944B0E8530C72A16009CFC3B /* AppLockViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8430C72A16009CFC3B /* AppLockViewModel.swift */; };
+		944B0E8930C72CA3009CFC3B /* MockWebSocketTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8730C72CA3009CFC3B /* MockWebSocketTransport.swift */; };
+		944B0E8A30C72CA3009CFC3B /* TestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8830C72CA3009CFC3B /* TestDoubles.swift */; };
+		944B0E9130C72CE2009CFC3B /* AppLockViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8B30C72CE2009CFC3B /* AppLockViewModelTests.swift */; };
+		944B0E9230C72CE2009CFC3B /* DeckButtonCodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8C30C72CE2009CFC3B /* DeckButtonCodingTests.swift */; };
+		944B0E9330C72CE2009CFC3B /* DeckAndSliderViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8D30C72CE2009CFC3B /* DeckAndSliderViewModelTests.swift */; };
+		944B0E9430C72CE2009CFC3B /* NetworkManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8E30C72CE2009CFC3B /* NetworkManagerTests.swift */; };
+		944B0E9530C72CE2009CFC3B /* CommandPayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E8F30C72CE2009CFC3B /* CommandPayloadTests.swift */; };
+		944B0E9630C72CE3009CFC3B /* HMACSHA256SignerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0E9030C72CE2009CFC3B /* HMACSHA256SignerTests.swift */; };
 		948DF1A4307D8229006AD204 /* Stream_Deck_IOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1A3307D8229006AD204 /* Stream_Deck_IOSApp.swift */; };
 		948DF1A6307D8229006AD204 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948DF1A5307D8229006AD204 /* ContentView.swift */; };
 		948DF1A8307D822D006AD204 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 948DF1A7307D822D006AD204 /* Assets.xcassets */; };
@@ -58,6 +66,14 @@
 		944B0E7E30C72949009CFC3B /* DeckViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeckViewModel.swift; sourceTree = "<group>"; };
 		944B0E8230C729F8009CFC3B /* BiometricAuthenticator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticator.swift; sourceTree = "<group>"; };
 		944B0E8430C72A16009CFC3B /* AppLockViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppLockViewModel.swift; sourceTree = "<group>"; };
+		944B0E8730C72CA3009CFC3B /* MockWebSocketTransport.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockWebSocketTransport.swift; sourceTree = "<group>"; };
+		944B0E8830C72CA3009CFC3B /* TestDoubles.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
+		944B0E8B30C72CE2009CFC3B /* AppLockViewModelTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppLockViewModelTests.swift; sourceTree = "<group>"; };
+		944B0E8C30C72CE2009CFC3B /* DeckButtonCodingTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeckButtonCodingTests.swift; sourceTree = "<group>"; };
+		944B0E8D30C72CE2009CFC3B /* DeckAndSliderViewModelTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeckAndSliderViewModelTests.swift; sourceTree = "<group>"; };
+		944B0E8E30C72CE2009CFC3B /* NetworkManagerTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkManagerTests.swift; sourceTree = "<group>"; };
+		944B0E8F30C72CE2009CFC3B /* CommandPayloadTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommandPayloadTests.swift; sourceTree = "<group>"; };
+		944B0E9030C72CE2009CFC3B /* HMACSHA256SignerTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HMACSHA256SignerTests.swift; sourceTree = "<group>"; };
 		948DF1A0307D8229006AD204 /* Stream Deck IOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stream Deck IOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		948DF1A3307D8229006AD204 /* Stream_Deck_IOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stream_Deck_IOSApp.swift; sourceTree = "<group>"; };
 		948DF1A5307D8229006AD204 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -124,6 +140,15 @@
 			path = Auth;
 			sourceTree = "<group>";
 		};
+		944B0E8630C72CA3009CFC3B /* TestDoubles */ = {
+			isa = PBXGroup;
+			children = (
+				944B0E8730C72CA3009CFC3B /* MockWebSocketTransport.swift */,
+				944B0E8830C72CA3009CFC3B /* TestDoubles.swift */,
+			);
+			path = TestDoubles;
+			sourceTree = "<group>";
+		};
 		948DF197307D8228006AD204 = {
 			isa = PBXGroup;
 			children = (
@@ -172,6 +197,13 @@
 		948DF1B4307D822E006AD204 /* Stream Deck IOSTests */ = {
 			isa = PBXGroup;
 			children = (
+				944B0E8B30C72CE2009CFC3B /* AppLockViewModelTests.swift */,
+				944B0E8F30C72CE2009CFC3B /* CommandPayloadTests.swift */,
+				944B0E8D30C72CE2009CFC3B /* DeckAndSliderViewModelTests.swift */,
+				944B0E8C30C72CE2009CFC3B /* DeckButtonCodingTests.swift */,
+				944B0E9030C72CE2009CFC3B /* HMACSHA256SignerTests.swift */,
+				944B0E8E30C72CE2009CFC3B /* NetworkManagerTests.swift */,
+				944B0E8630C72CA3009CFC3B /* TestDoubles */,
 				948DF1B5307D822E006AD204 /* Stream_Deck_IOSTests.swift */,
 			);
 			path = "Stream Deck IOSTests";
@@ -384,7 +416,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				944B0E9530C72CE2009CFC3B /* CommandPayloadTests.swift in Sources */,
 				948DF1B6307D822E006AD204 /* Stream_Deck_IOSTests.swift in Sources */,
+				944B0E8A30C72CA3009CFC3B /* TestDoubles.swift in Sources */,
+				944B0E9330C72CE2009CFC3B /* DeckAndSliderViewModelTests.swift in Sources */,
+				944B0E9630C72CE3009CFC3B /* HMACSHA256SignerTests.swift in Sources */,
+				944B0E8930C72CA3009CFC3B /* MockWebSocketTransport.swift in Sources */,
+				944B0E9430C72CE2009CFC3B /* NetworkManagerTests.swift in Sources */,
+				944B0E9130C72CE2009CFC3B /* AppLockViewModelTests.swift in Sources */,
+				944B0E9230C72CE2009CFC3B /* DeckButtonCodingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
